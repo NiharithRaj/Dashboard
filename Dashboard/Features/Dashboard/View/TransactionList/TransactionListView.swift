@@ -16,7 +16,7 @@ struct TransactionListView: View {
         List {
             Section(header: Text(title)) {
                 ForEach(transactions) { transaction in
-                    TransactionRow(item: transaction, isDetailView: true)
+                    TransactionRow(item: transaction, shouldShowDetailView: true)
                         .padding(.horizontal, 16)
                 }
             }

@@ -9,11 +9,11 @@ import SwiftUI
 
 struct TransactionRow: View {
     let item: DashboardTransaction
-    let isDetailView: Bool
+    let shouldShowDetailView: Bool
     
-    init(item: DashboardTransaction, isDetailView: Bool = false) {
+    init(item: DashboardTransaction, shouldShowDetailView: Bool = false) {
         self.item = item
-        self.isDetailView = isDetailView
+        self.shouldShowDetailView = shouldShowDetailView
     }
     
     var body: some View {
@@ -24,6 +24,9 @@ struct TransactionRow: View {
                 Spacer()
                 Text(item.cost, format: .currency(code: "AUD"))
                     .font(.subheadline).bold()
+            }
+            if shouldShowDetailView {
+                detailview
             }
         }
     }
@@ -38,5 +41,22 @@ struct TransactionRow: View {
                 .foregroundColor((isFuelType ? Color.orange: .green))
                 .font(.system(size: 16, weight: .semibold))
         }
+    }
+    
+    var detailview: some View {
+        VStack(alignment: .leading, spacing: 8) {
+            Text("Date: \(item.date)")
+            if let discount = item.discount {
+                Text("Discount: \(discount, format: .currency(code: "AUD"))")
+            }
+            if let duration = item.duration {
+                Text("Duration: \(duration)")
+            }
+            Text("Unit Amount: \(item.unitAmount)")
+        }
+        .font(.subheadline)
+        .fontWeight(.medium)
+        .foregroundStyle(.gray)
+        .padding(.leading, 52)
     }
 }
