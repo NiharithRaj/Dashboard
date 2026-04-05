@@ -23,6 +23,13 @@ final class DashboardCoordinator: ObservableObject {
 
     @ViewBuilder
     func build(destination: DashboardDestination) -> some View {
-        EmptyView()
+        switch destination {
+        case .fuelDetails(let transactions):
+            TransactionListView(transactions: transactions, title: "Fuel History")
+        case .chargingDetails(let transactions):
+            TransactionListView(transactions: transactions, title: "Charging Sessions")
+        case .offer(let offers):
+            OffersListView(offers: offers, title: "Offers")
+        }
     }
 }

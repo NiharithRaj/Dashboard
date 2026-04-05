@@ -27,3 +27,10 @@ struct OfferSectionView: View {
         .cornerRadius(12)
     }
 }
+
+#Preview {
+    OfferSectionView(offer: .init(id: "1",
+                                  title: "Fresh Coffee",
+                                  description: "Free with any 30L purchase",
+                                  image: "birthday.cake"))
+}
