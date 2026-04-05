@@ -16,7 +16,7 @@ struct DashboardData: Decodable {
         case electric
     }
     
-    struct Transaction: Decodable, Identifiable {
+    struct Transaction: Decodable, Identifiable, Hashable {
         let id: String
         let location: String
         let date: String
@@ -27,7 +27,7 @@ struct DashboardData: Decodable {
         let type: TransactionType
     }
     
-    struct Offer: Decodable, Identifiable {
+    struct Offer: Decodable, Identifiable, Hashable {
         let id: String
         let title: String
         let description: String

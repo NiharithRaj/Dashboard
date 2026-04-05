@@ -9,12 +9,18 @@ import SwiftUI
 
 struct DashboardView: View {
     @StateObject var viewModel =  DashboardViewModel()
+    @StateObject var coordinator = DashboardCoordinator()
 
     var body: some View {
-        content
-            .task {
-                await viewModel.fetchDashboardDetails()
-            }
+        NavigationStack(path: $coordinator.path) {
+            content
+                .task {
+                    await viewModel.fetchDashboardDetails()
+                }
+                .navigationDestination(for: DashboardDestination.self) { destination in
+                    coordinator.build(destination: destination)
+                }
+        }
     }
     
     @ViewBuilder
@@ -27,19 +33,23 @@ struct DashboardView: View {
                 case .loaded(let data):
                     if data.fuel.hasContent {
                         DashboardSection(viewData: data.fuel) {
-
+                            coordinator.navigate(to: .fuelDetails(data.fuel.allItems))
                         }
                     }
                     
                     if data.charging.hasContent {
                         DashboardSection(viewData: data.charging) {
-
+                            coordinator.navigate(to: .chargingDetails(data.charging.allItems))
                         }
                     }
-
+                    
                     if let offer = data.dashboardOffer {
                         OfferSectionView(offer: offer)
+                            .onTapGesture {
+                                coordinator.navigate(to: .offer(data.offers))
+                            }
                     }
+                    
                 case let .error(message):
                     VStack {
                         Text(message)
@@ -52,6 +62,7 @@ struct DashboardView: View {
             .frame(maxWidth: .infinity)
             .padding()
         }
+        .navigationTitle("Dashboard")
     }
 }
 
