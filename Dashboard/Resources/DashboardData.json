@@ -1,0 +1,177 @@
+{
+  "transactions": [
+    {
+      "id": "00",
+      "location": "Jordan Springs",
+      "date": "2026-03-28",
+      "cost": 44.80,
+      "discount": 2.02,
+      "unitAmount": "22L",
+      "type": "fuel"
+    },
+    {
+      "id": "01",
+      "location": "Penrith",
+      "date": "2026-03-22",
+      "cost": 24.80,
+      "discount": 1.02,
+      "unitAmount": "12L",
+      "type": "fuel"
+    },
+    {
+      "id": "02",
+      "location": "Penrith",
+      "date": "2026-03-22",
+      "cost": 24.80,
+      "discount": 1.02,
+      "unitAmount": "12L",
+      "type": "fuel"
+    },
+    {
+      "id": "03",
+      "location": "Penrith",
+      "date": "2026-03-22",
+      "cost": 24.80,
+      "discount": 1.02,
+      "unitAmount": "12L",
+      "type": "fuel"
+    },
+    {
+      "id": "04",
+      "location": "Penrith",
+      "date": "2026-03-22",
+      "cost": 24.80,
+      "discount": 1.02,
+      "unitAmount": "12L",
+      "type": "fuel"
+    },
+    {
+      "id": "05",
+      "location": "Penrith",
+      "date": "2026-03-22",
+      "cost": 24.80,
+      "discount": 1.02,
+      "unitAmount": "12L",
+      "type": "fuel"
+    },
+    {
+      "id": "06",
+      "location": "Penrith",
+      "date": "2026-03-22",
+      "cost": 24.80,
+      "discount": 1.02,
+      "unitAmount": "12L",
+      "type": "fuel"
+    },
+    {
+      "id": "07",
+      "location": "Penrith",
+      "date": "2026-03-22",
+      "cost": 24.80,
+      "discount": 1.02,
+      "unitAmount": "12L",
+      "type": "fuel"
+    },
+    {
+      "id": "08",
+      "location": "Penrith",
+      "date": "2026-03-22",
+      "cost": 24.80,
+      "discount": 1.02,
+      "unitAmount": "12L",
+      "type": "fuel"
+    },
+    {
+      "id": "09",
+      "location": "Parramatta",
+      "date": "2026-03-25",
+      "cost": 15.75,
+      "discount": 2.02,
+      "duration": "1h 35 Mins",
+      "unitAmount": "22kWh",
+      "type": "electric"
+    },
+    {
+      "id": "21",
+      "location": "Parramatta",
+      "date": "2026-03-25",
+      "cost": 15.75,
+      "discount": 2.02,
+      "unitAmount": "22kWh",
+      "duration": "2h 25 Mins",
+      "type": "electric"
+    },
+    {
+      "id": "22",
+      "location": "Parramatta",
+      "date": "2026-03-25",
+      "cost": 15.75,
+      "discount": 2.02,
+      "unitAmount": "22kWh",
+      "duration": "3h 35 Mins",
+      "type": "electric"
+    },
+    {
+      "id": "23",
+      "location": "Parramatta",
+      "date": "2026-03-25",
+      "cost": 15.75,
+      "discount": 2.02,
+      "unitAmount": "22kWh",
+      "duration": "2h 33 Mins",
+      "type": "electric"
+    },
+    {
+      "id": "4466554400024",
+      "location": "Parramatta",
+      "date": "2026-03-25",
+      "cost": 15.75,
+      "discount": 2.02,
+      "unitAmount": "22kWh",
+      "duration": "2h 35 Mins",
+      "type": "electric"
+    },
+    {
+      "id": "4466554400025",
+      "location": "Parramatta",
+      "date": "2026-03-25",
+      "cost": 15.75,
+      "discount": 2.02,
+      "unitAmount": "22kWh",
+      "duration": "1h 15 Mins",
+      "type": "electric"
+    }
+  ],
+  "offers": [
+    {
+      "id": "4466554400031",
+      "title": "Fresh Coffee",
+      "description": "Free with any 30L purchase.",
+      "image": "cup.and.saucer"
+    },
+    {
+      "id": "4466554400032",
+      "title": "Donut 8 pack",
+      "description": "Free with any 30L purchase.",
+      "image": "circle.circle"
+    },
+    {
+      "id": "4466554400033",
+      "title": "Large Coffee",
+      "description": "Free with any 30L purchase.",
+      "image": "cup.and.heat.waves"
+    },
+    {
+      "id": "4466554400034",
+      "title": "Donut 4 pack",
+      "description": "Free with any 30L purchase.",
+      "image": "circle.circle"
+    },
+    {
+      "id": "4466554400035",
+      "title": "Fresh Coffee",
+      "description": "Free with any 30L purchase.",
+      "image": "birthday.cake"
+    }
+  ]
+}
