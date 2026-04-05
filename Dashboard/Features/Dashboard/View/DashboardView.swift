@@ -37,6 +37,9 @@ struct DashboardView: View {
                         }
                     }
 
+                    if let offer = data.dashboardOffer {
+                        OfferSectionView(offer: offer)
+                    }
                 case let .error(message):
                     VStack {
                         Text(message)

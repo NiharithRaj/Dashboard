@@ -23,4 +23,12 @@ struct DashboardViewData {
     let fuel: Section
     let charging: Section
     let offers: [DashboardOffer]
+    let dashboardOffer: DashboardOffer?
+    
+    init(fuel: Section, charging: Section, offers: [DashboardOffer]) {
+        self.fuel = fuel
+        self.charging = charging
+        self.offers = offers
+        dashboardOffer = offers.first
+    }
 }
