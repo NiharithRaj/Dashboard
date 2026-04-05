@@ -7,7 +7,11 @@
 
 import Foundation
 
-struct BundleService {
+protocol BundleServiceProvider {
+    func load<T: Decodable>(fileName: String, dateStrategy: JSONDecoder.DateDecodingStrategy) async throws -> T
+}
+
+struct BundleService: BundleServiceProvider {
     enum BundleError: Error {
         case fileNotFound
         case decodingError(Error)
