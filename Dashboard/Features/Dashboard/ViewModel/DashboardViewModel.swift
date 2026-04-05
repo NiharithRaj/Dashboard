@@ -24,7 +24,6 @@ final class DashboardViewModel: ObservableObject {
     
     func fetchDashboardDetails() async {
         state = .loading
-        try? await Task.sleep(nanoseconds: 3_000_000_000)
 
         do {
             let data = try await repository.fetchDashboard()

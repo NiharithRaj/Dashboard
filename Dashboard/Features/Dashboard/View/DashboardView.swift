@@ -25,7 +25,18 @@ struct DashboardView: View {
                 case .loading:
                     ProgressView()
                 case .loaded(let data):
-                    EmptyView()
+                    if data.fuel.hasContent {
+                        DashboardSection(viewData: data.fuel) {
+
+                        }
+                    }
+                    
+                    if data.charging.hasContent {
+                        DashboardSection(viewData: data.charging) {
+
+                        }
+                    }
+
                 case let .error(message):
                     VStack {
                         Text(message)
