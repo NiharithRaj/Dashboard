@@ -10,7 +10,7 @@ import Combine
 final class DashboardViewModel: ObservableObject {
     enum State {
         case loading
-        case loaded(DashboardData)
+        case loaded(DashboardViewData)
         case error
     }
     
@@ -26,7 +26,8 @@ final class DashboardViewModel: ObservableObject {
         state = .loading
         do {
             let data = try await repository.fetchDashboard()
-            state = .loaded(data)
+            let viewData = DashboardMapper.map(data)
+            state = .loaded(viewData)
         } catch {
             state = .error
         }
