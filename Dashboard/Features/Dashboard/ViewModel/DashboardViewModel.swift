@@ -11,7 +11,7 @@ final class DashboardViewModel: ObservableObject {
     enum State {
         case loading
         case loaded(DashboardViewData)
-        case error
+        case error(String)
     }
     
     @Published var state: State = .loading
@@ -24,12 +24,14 @@ final class DashboardViewModel: ObservableObject {
     
     func fetchDashboardDetails() async {
         state = .loading
+        try? await Task.sleep(nanoseconds: 3_000_000_000)
+
         do {
             let data = try await repository.fetchDashboard()
             let viewData = DashboardMapper.map(data)
             state = .loaded(viewData)
         } catch {
-            state = .error
+            state = .error("Something went wrong")
         }
     }
 }
