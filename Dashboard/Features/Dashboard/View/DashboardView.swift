@@ -30,26 +30,8 @@ struct DashboardView: View {
                 switch viewModel.state {
                 case .loading:
                     ProgressView()
-                case .loaded(let data):
-                    if data.fuel.hasContent {
-                        DashboardSection(viewData: data.fuel) {
-                            coordinator.navigate(to: .fuelDetails(data.fuel.allItems))
-                        }
-                    }
-                    
-                    if data.charging.hasContent {
-                        DashboardSection(viewData: data.charging) {
-                            coordinator.navigate(to: .chargingDetails(data.charging.allItems))
-                        }
-                    }
-                    
-                    if let offer = data.dashboardOffer {
-                        OfferSectionView(offer: offer)
-                            .onTapGesture {
-                                coordinator.navigate(to: .offer(data.offers))
-                            }
-                    }
-                    
+                case let .loaded(viewData):
+                    dashboardSectionsView(viewData: viewData)
                 case let .error(message):
                     VStack {
                         Text(message)
@@ -64,6 +46,36 @@ struct DashboardView: View {
         }
         .navigationTitle("Dashboard")
     }
+    
+    @ViewBuilder
+    private func dashboardSectionsView(viewData: DashboardViewData) -> some View {
+        ForEach(viewData.sections) { section in
+            switch section {
+            case .transaction(let section):
+                SectionView(
+                    title: section.title,
+                    buttonTitle: section.buttonTitle,
+                    action: { coordinator.navigate(to: .fuelDetails(section.allItems)) }
+                ) {
+                    ForEach(section.previewItems) { item in
+                        TransactionRow(item: item)
+                    }
+                }
+                
+            case .offer(let section):
+                if let offer = section.previewItems.first {
+                    SectionView(
+                        title: section.title,
+                        action: { coordinator.navigate(to: .offer(section.allItems)) }
+                    ) {
+                        OfferSectionView(offer: offer)
+                    }
+                }
+            }
+        }
+    }
+    
+    
 }
 
 #Preview {

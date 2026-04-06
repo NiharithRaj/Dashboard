@@ -11,24 +11,27 @@ typealias DashboardTransaction = DashboardData.Transaction
 typealias DashboardOffer = DashboardData.Offer
 
 struct DashboardViewData {
-    struct Section {
+    struct Section<Item>: Identifiable {
+        let id = UUID()
         let title: String
-        let previewItems: [DashboardTransaction]
-        let allItems: [DashboardTransaction]
+        let previewItems: [Item]
+        let allItems: [Item]
         let buttonTitle: String?
 
         var hasContent: Bool { !allItems.isEmpty }
     }
-
-    let fuel: Section
-    let charging: Section
-    let offers: [DashboardOffer]
-    let dashboardOffer: DashboardOffer?
     
-    init(fuel: Section, charging: Section, offers: [DashboardOffer]) {
-        self.fuel = fuel
-        self.charging = charging
-        self.offers = offers
-        dashboardOffer = offers.first
+    enum DashboardSection: Identifiable {
+        case transaction(Section<DashboardTransaction>)
+        case offer(Section<DashboardOffer>)
+        
+        var id: UUID {
+            switch self {
+            case .transaction(let section): return section.id
+            case .offer(let section): return section.id
+            }
+        }
     }
+
+    let sections: [DashboardSection]
 }
